@@ -1,0 +1,222 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Kechirim viktorinasi</title>
+<meta name="claude:search" content="Hazilomuz kechirim so'rash viktorinasi. Telefonda savollarga javob beriladi, qochib ketadigan Yo'q tugmasi bor, oxirida kechirim sertifikati va kuponlar chiqadi. Pushti va to'q binafsha ranglar, konfeti.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap">
+<style>
+/* Layout: bitta kartochka markazda, har savol almashadi. Tepada progress nuqtalari. Oxirida sertifikat. */
+:root{
+  --bg:#fbe9ef;
+  --bg-2:#f6d3e0;
+  --card:#fffafc;
+  --ink:#3a1f4a;
+  --ink-soft:#7a5f88;
+  --accent:#d6336c;
+  --accent-2:#6a3fa0;
+  --ok:#2f9e6e;
+  --line:#ecc7d6;
+  --f-display:"Baloo 2","Trebuchet MS",sans-serif;
+  --f-body:"Nunito","Segoe UI",system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);
+  background-image:radial-gradient(90% 60% at 50% -10%,var(--bg-2),transparent 70%);
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:16px;display:flex;flex-direction:column;align-items:center;overflow-x:hidden;
+}
+.dots{display:flex;gap:8px;margin:4px 0 14px}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--line);transition:background .3s,transform .3s}
+.dots i.on{background:var(--accent);transform:scale(1.25)}
+.dots i.done{background:var(--accent-2)}
+main{width:100%;max-width:440px;flex:1;display:flex;align-items:center;min-width:0}
+.card{width:100%;background:var(--card);border:2px solid var(--line);border-radius:24px;padding:24px 20px;box-shadow:0 14px 0 -6px var(--line),0 24px 40px rgba(106,63,160,.12);animation:in .45s cubic-bezier(.3,1.4,.5,1)}
+@keyframes in{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+.emoji{font-size:54px;line-height:1;margin-bottom:8px;display:block}
+h1,h2{font-family:var(--f-display);font-weight:800;line-height:1.15;margin:0 0 10px;text-wrap:balance}
+h1{font-size:clamp(28px,8.4vw,36px)}
+h2{font-size:clamp(22px,6.4vw,27px)}
+p{margin:0 0 14px;font-size:17px;line-height:1.45;color:var(--ink-soft)}
+.opts{display:grid;gap:10px;margin-top:14px}
+button{font:inherit;cursor:pointer;touch-action:manipulation}
+.opt,.go{width:100%;border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:16px;padding:13px 14px;font-size:17px;font-weight:600;text-align:left;transition:transform .12s,border-color .2s,background .2s}
+.opt:active,.go:active{transform:scale(.97)}
+.opt:hover{border-color:var(--accent)}
+.opt:focus-visible,.go:focus-visible,.btn:focus-visible{outline:3px solid var(--accent-2);outline-offset:2px}
+.go,.btn{background:var(--accent);border-color:var(--accent);color:#fff;text-align:center;font-weight:800;margin-top:6px;box-shadow:0 5px 0 #a3204f}
+.go:active,.btn:active{box-shadow:0 1px 0 #a3204f;transform:translateY(4px)}
+.go[disabled]{opacity:.45;box-shadow:none;cursor:default}
+.btn{border:2px solid var(--accent);border-radius:16px;padding:13px 18px;font-size:17px}
+.react{min-height:48px;margin-top:12px;font-weight:800;color:var(--ok);font-size:17px;line-height:1.35}
+.react.bad{color:var(--accent)}
+.opt.picked{background:#ffe8f0;border-color:var(--accent)}
+/* qochuvchi tugma maydoni */
+.arena{position:relative;height:150px;margin-top:10px;display:flex;gap:12px;align-items:flex-start}
+.arena .yes{flex:1}
+.arena .no{position:absolute;width:44%;right:0;top:0;transition:left .25s ease,top .25s ease,transform .25s;background:#fff;color:var(--ink);box-shadow:none;border-color:var(--line)}
+/* o'lchagich */
+.meter{margin:20px 0 6px}
+.meter input{width:100%;accent-color:var(--accent);height:36px}
+.big{font:800 46px var(--f-display);color:var(--accent);text-align:center;margin:2px 0;font-variant-numeric:tabular-nums}
+.boom{animation:boom .5s}
+@keyframes boom{30%{transform:scale(1.4) rotate(-4deg)}60%{transform:scale(.9) rotate(3deg)}}
+/* sertifikat */
+.cert{border:3px double var(--accent-2);border-radius:18px;padding:20px 16px;text-align:center;background:linear-gradient(#fff,#fff0f5)}
+.cert .small{font-size:11px;letter-spacing:.28em;color:var(--accent-2);font-weight:800}
+.cert h2{margin:8px 0 4px;color:var(--accent)}
+.cert .who{font:800 34px var(--f-display);color:var(--ink);margin:4px 0}
+.cert ul{list-style:none;padding:0;margin:12px 0;display:grid;gap:8px;text-align:left}
+.cert li{background:#fff;border:2px dashed var(--line);border-radius:12px;padding:10px 12px;font-weight:700;font-size:16px}
+.cert li small{display:block;color:var(--ink-soft);font-weight:600;font-size:13px}
+.note{background:#fff;border-left:5px solid var(--accent);border-radius:8px;padding:12px 14px;text-align:left;font-size:17px;line-height:1.5;color:var(--ink);margin:14px 0 4px}
+.sign{font-style:italic;color:var(--ink-soft);font-size:15px;margin-top:10px}
+#final h2{color:var(--accent)}
+.say{font-size:18px;color:var(--ink);line-height:1.5;margin:0 0 12px}
+.plea{font:800 clamp(24px,7vw,30px) var(--f-display);color:var(--accent);line-height:1.2;margin:18px 0 6px;text-wrap:balance}
+.stack{display:grid;gap:10px;margin-top:12px}
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:10}
+@media (prefers-reduced-motion:reduce){.card,.boom{animation:none}.arena .no{transition:none}}
+</style>
+
+<div class="dots" id="dots" aria-hidden="true"></div>
+<main><div class="card" id="card"></div></main>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<script>
+(function(){
+  var NAME='Odina', HIM='Shahzod';
+  var card=document.getElementById('card'), dotsEl=document.getElementById('dots');
+  var step=0, TOTAL=6;
+
+  function setDots(){
+    dotsEl.innerHTML='';
+    for(var i=0;i<TOTAL;i++){var d=document.createElement('i'); d.className=i<step?'done':(i===step?'on':''); dotsEl.appendChild(d);}
+  }
+  function show(html){
+    card.style.animation='none'; void card.offsetWidth; card.style.animation='';
+    card.innerHTML=html; setDots(); window.scrollTo(0,0);
+  }
+  function $(s){return card.querySelector(s)}
+
+  function s0(){
+    step=0;
+    show('<span class="emoji">🙈</span><h1>'+NAME+', bir daqiqa vaqtingni olsam bo\'ladimi?</h1><p>Bu yerda qisqa viktorina bor. Hamma javob to\'g\'ri chiqishi ham mumkin, shuning uchun xotirjam bo\'l 😄</p><button class="go" id="start">Boshladik</button>');
+    $('#start').onclick=function(){q(0)};
+  }
+
+  /* Hazil savollar: har qanday javob to'g'ri */
+  var QS=[
+    {t:'Dunyodagi eng chiroyli qiz kim?',o:[NAME,NAME+' (aniq)',NAME+', boshqa javob yo\'q','Yana '+NAME],
+     m:['To\'g\'ri! 🎉','Juda to\'g\'ri, hakamlar bir ovozdan!','Yana to\'g\'ri. Hammasi to\'g\'ri javob bo\'lib chiqdi 😂','To\'rtala variant ham bir odam. Test tuzuvchi ayyorlik qildi 😎']},
+    {t:'Eng yoqimli tabassum kimda?',o:[NAME,NAME+' (kulganda)',NAME+' (kulmay turganda ham)','Oynadagi qiz 🪞'],
+     m:['To\'g\'ri, ko\'rib turibmiz 😊','Kulganda dunyo yorishadi ✨','Bu ham to\'g\'ri, juda qiyin savol edi 😅','Oynadagi qiz ham sen-ku, baribir to\'g\'ri 😂']},
+    {t:'Dunyodagi eng aqlli qiz kim?',o:[NAME,NAME+' (imtihonsiz)','Yana '+NAME,HIM],
+     m:['To\'g\'ri! 🧠','Imtihonsiz ham a\'lo baho 💯','Uchinchi marta to\'g\'ri javob, rekord!','Bu ro\'yxatda ' +HIM+' bo\'lishi mumkin emas edi, ayniqsa bugundan keyin 😂']},
+    {t:'Dunyodagi eng sabrli qiz kim?',o:[NAME,NAME+' (haqiqatan ham)','Yana '+NAME,NAME+', '+HIM+'ni ko\'tarib yurgani uchun'],
+     m:['To\'g\'ri, sabr kuboklari senga 🏆','Juda to\'g\'ri 🙏','Yana to\'g\'ri, hakamlar charchadi 😅','Bu javob eng to\'g\'ri 😂 Sabr uchun alohida rahmat.']}
+  ];
+  function q(i){
+    step=i+1;
+    show('<h2>'+(i+1)+'-savol. '+QS[i].t+'</h2><div class="opts" id="o"></div><div class="react" id="r">&nbsp;</div><button class="go" id="n" disabled>Keyingisi</button>');
+    QS[i].o.forEach(function(t,k){
+      var b=document.createElement('button'); b.className='opt'; b.textContent=t;
+      b.onclick=function(){
+        Array.prototype.forEach.call(document.querySelectorAll('.opt'),function(x){x.classList.remove('picked')});
+        b.classList.add('picked'); $('#r').textContent=QS[i].m[k]; $('#n').disabled=false;
+      };
+      $('#o').appendChild(b);
+    });
+    $('#n').onclick=function(){ if(i<QS.length-1) q(i+1); else meter(); };
+  }
+
+  /* O'lchagich */
+  function meter(){
+    step=5;
+    show('<h2>5-savol. '+HIM+' qanchalik afsusda?</h2><p>Sirg\'alib ko\'r, o\'lchagich bilan ehtiyot bo\'l.</p><div class="big" id="v">0%</div><div class="meter"><input id="sl" type="range" min="0" max="100" value="0" aria-label="Afsus darajasi"></div><div class="react bad" id="r">&nbsp;</div><button class="go" id="n" disabled>Keyingisi</button>');
+    var sl=$('#sl'), v=$('#v'), r=$('#r'), blown=false;
+    sl.oninput=function(){
+      var x=+sl.value;
+      if(x<100){
+        blown=false; v.textContent=x+'%'; v.classList.remove('boom');
+        r.textContent=x<30?'Hali kam...':x<70?'Yaxshi, davom et...':'Deyarli...';
+      } else if(!blown){
+        blown=true; v.textContent='9999%'; v.classList.add('boom');
+        r.textContent=HIM+'ning afsusi bu o\'lchagichga sig\'madi 💥';
+        $('#n').disabled=false;
+      }
+    };
+    $('#n').onclick=forgive;
+  }
+
+  /* Kechirasanmi: har qanday javob "sinov" bo'lib chiqadi */
+  function forgive(){
+    step=5;
+    show('<h2>6-savol. '+HIM+'ni kechirasanmi?</h2>'+
+      '<div class="stack"><button class="go" id="yes">Ha 🥹</button><button class="opt" id="think">O\'ylab ko\'raman 🤔</button></div>'+
+      '<div class="arena" id="ar"><button class="go no" id="no">Yo\'q</button></div>'+
+      '<div class="react" id="r">&nbsp;</div><button class="go" id="n" style="display:none">Davom etamiz</button>');
+    var no=$('#no'), ar=$('#ar'), tries=0, done=false, r=$('#r');
+    function finish(msg){
+      if(done) return; done=true;
+      r.className='react'; r.textContent=msg;
+      $('#yes').disabled=true; $('#think').disabled=true; no.style.display='none';
+      var n=$('#n'); n.style.display='block'; n.onclick=ending;
+    }
+    $('#yes').onclick=function(){ finish('Voy, shoshma! 😄 Bu savol faqat sinov edi. Haqiqiy so\'rov oxirida bo\'ladi.'); };
+    $('#think').onclick=function(){
+      if(done) return; var c=3; $('#think').disabled=true; r.className='react bad';
+      (function tick(){
+        if(c>0){r.textContent='O\'ylanyapti... '+c+' ⏳'; c--; setTimeout(tick,800);}
+        else finish('Vaqt tugadi ⏰ Javob avtomatik qabul qilindi. Haqiqiy so\'rov oxirida bo\'ladi.');
+      })();
+    };
+    var lines=['Yo\'q tugmasi uyalib ketdi 🙈','Ushlab bo\'lmaydi!','Tez-tez, qocha qol!','Bu tugma bugun ishlamayapti','Charchadi... 😮‍💨'];
+    function flee(e){
+      if(e&&e.preventDefault) e.preventDefault();
+      if(done) return; tries++;
+      r.className='react bad';
+      if(tries>=7){ finish('Yo\'q tugmasi taslim bo\'ldi 🏳️ Haqiqiy so\'rov oxirida bo\'ladi.'); return; }
+      var w=ar.clientWidth, bw=no.offsetWidth, bh=no.offsetHeight;
+      no.style.left=(Math.random()*(w-bw))+'px'; no.style.top=(Math.random()*(ar.clientHeight-bh))+'px'; no.style.right='auto';
+      no.style.transform='rotate('+((Math.random()*24-12)|0)+'deg) scale('+(1-tries*0.07)+')';
+      r.textContent=lines[(tries-1)%lines.length];
+    }
+    no.onpointerenter=flee; no.onpointerdown=flee; no.onclick=function(e){e.preventDefault()};
+  }
+
+  /* Yakun */
+  function ending(){
+    step=6;
+    show('<div id="final"><span class="emoji">💌</span><h2>Endi jiddiy gap, '+NAME+'</h2>'+
+      '<p class="say">Salom! Men Claude, sun\'iy intellektman. '+HIM+' bu saytni yaratishda mendan ko\'mak so\'radi, shuning uchun uning nomidan men gapiraman.</p>'+
+      '<p class="say">U seni xafa qilmoqchi emas edi. '+HIM+' shunchaki sendan ko\'proq e\'tibor va ishonch istagan edi. Qilgan ishidan chin dildan afsusda va sening ko\'nglingni ko\'tarish uchun mendan yordam so\'radi.</p>'+
+      '<p class="say">Ikkalamiz shu saytni sen uchun birga yaratdik.</p>'+
+      '<div class="plea">Shuning uchun men sendan so\'rayman: uni kechira qol 🤍</div>'+
+      '<div class="sign">— Claude, '+HIM+' nomidan</div></div>');
+    burst();
+  }
+
+  /* Konfeti */
+  var cv=document.getElementById('confetti'), cx=cv.getContext('2d'), parts=[], run=false;
+  function burst(){
+    var dpr=Math.min(window.devicePixelRatio||1,2), W=innerWidth, H=innerHeight;
+    cv.width=W*dpr; cv.height=H*dpr; cx.setTransform(dpr,0,0,dpr,0,0);
+    var cols=['#d6336c','#6a3fa0','#f7b731','#2f9e6e','#ff8fab'];
+    parts=[]; for(var i=0;i<120;i++) parts.push({x:W/2,y:H*0.35,vx:(Math.random()-.5)*14,vy:-Math.random()*14-3,s:Math.random()*7+4,c:cols[i%5],r:Math.random()*6,vr:(Math.random()-.5)*.4});
+    if(!run){run=true;requestAnimationFrame(tick);}
+    function tick(){
+      cx.clearRect(0,0,W,H); var alive=0;
+      parts.forEach(function(p){p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;if(p.y<H+20){alive++;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/3,p.s,p.s*.6);cx.restore();}});
+      if(alive) requestAnimationFrame(tick); else {run=false;cx.clearRect(0,0,W,H);}
+    }
+  }
+  s0();
+})();
+</script>
+
+</body></html>
